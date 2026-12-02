@@ -66,6 +66,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+# o q o playwright grava qnd um teste do e2e falha
+/e2e/test-results/
+/e2e/playwright-report/
 
 # ---------------------------------------------------------------
 # ide e editores
