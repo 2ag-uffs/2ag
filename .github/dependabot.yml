@@ -22,6 +22,16 @@ updates:
       default-days: 7
       semver-major-days: 30
 
+  # testes num navegador de verdade, q rodam no ci com a pilha do compose no ar: a versao nova espera uns dias
+  - package-ecosystem: npm
+    directory: /e2e
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+
   - package-ecosystem: maven
     directory: /backend/doisag
     schedule:
