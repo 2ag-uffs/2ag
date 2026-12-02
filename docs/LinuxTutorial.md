@@ -115,7 +115,7 @@ npm test
 npm run build
 ```
 
-os testes do front usam vitest e testing library e ficam ao lado do arquivo testado, como `initials.test.js` junto de `initials.js`. o ci do github roda tudo isso a cada push e também confere se as imagens do docker continuam montando.
+os testes do front usam vitest e testing library e ficam ao lado do arquivo testado, como `initials.test.js` junto de `initials.js`. o ci do github roda tudo isso a cada push e também confere se as imagens do docker continuam montando. os testes que abrem o sistema num navegador de verdade ficam na pasta `e2e/`, e como rodar está no [README dela](../e2e/README.md).
 
 ---
 
@@ -145,6 +145,7 @@ o backup do dia não substitui o do dia anterior, porque o prontuário tem guard
 backend/     a api, em java com spring boot
 frontend/    a tela, em react
 database/    a modelagem de 2025 e o passo a passo de instalação do banco
+e2e/         os testes que abrem o sistema num navegador de verdade
 docs/        requisitos, guia de deploy, backup, segurança, escalas clínicas, identidade visual e documentos da extensão
 ```
 

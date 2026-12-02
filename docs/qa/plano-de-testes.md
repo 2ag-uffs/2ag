@@ -33,6 +33,18 @@ todas com a senha `Senha@123`, que só existe na instalação de desenvolvimento
 
 nenhuma conta da demonstração tem o termo de consentimento pendente. para ver a tela do termo (CT-38 e CT-39), entre com a conta criada pelo convite no CT-05 ou no CT-43 e, em *Perfil*, mude a data de nascimento para menos de 18 anos, com o nome e o parentesco do responsável legal: depois de salvar, o termo abre por cima da tela. a data nova também retira o aceite da pesquisa, que não vale para menor.
 
+### casos que o e2e também roda
+
+a pasta [`e2e/`](../../e2e/README.md) roda estes cinco casos num Chrome sem janela, com 1280 px de largura, e o ci do github repete a cada push contra a pilha do compose, com nginx, https e Postgres. quem testa à mão pode deixar essa parte por conta dele e fazer só a que ainda é de uma pessoa. os outros casos continuam inteiros com uma pessoa.
+
+- **CT-02** no e2e: as cinco recusas, o bloqueio na sexta tentativa com a senha certa, e as mesmas mensagens e respostas da api para o e-mail sem cadastro. ainda com uma pessoa: que o login volta depois dos 15 minutos.
+- **CT-05** no e2e: os dois convites, o cancelamento, o link cancelado, o usado e o `/cadastro` sem link, a recusa do e-mail e do CPF repetidos com o que foi digitado, os dois links e o mesmo convite valendo depois, o aceite do termo, a conta na lista e no aviso da prescritora, também a do menor com o responsável, e a recusa da api ao convite cancelado e ao usado. ainda com uma pessoa: as cores da nota verde e da caixa terracota, e a leitura do texto do termo.
+- **CT-09** no e2e: cada tela e cada rota da api do prontuário da Maria, de leitura e de gravação, com o Carlos: o cartão, a mensagem, nenhum dado dela e nada gravado. a lista de pacientes dele, sem nenhum paciente da Ana, nem na tela nem na api. o endereço da api direto no navegador. o voltar na aba em que a Ana saiu. e, para a Ana, cada tela abrindo com a Maria. ainda com uma pessoa: o desenho do cartão e do cadeado.
+- **CT-10** no e2e: a tela das escalas e as rotas de leitura da api com o número do João, e as da própria Maria abrindo. ainda com uma pessoa: o desenho do cartão.
+- **CT-11** no e2e: a linha de acesso com quem e quando, sem linha nova na segunda abertura, a mesma linha chegando uma vez na auditoria da administração, a ordem da trilha, todas as páginas dessa auditoria, na tela e na api, sem nome e sem conteúdo clínico, a busca por e-mail, a lista das desativadas e o cadastro de prescritor com e-mail de paciente e de prescritor. ainda com uma pessoa: que depois de 30 minutos a abertura deixa outra linha, e a ordem com o CT-35 já feito.
+
+o Firefox e as larguras de 375 px e 768 px não passam pelo e2e em caso nenhum.
+
 ---
 
 ## como relatar
