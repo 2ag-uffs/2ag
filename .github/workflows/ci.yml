@@ -172,3 +172,21 @@ jobs:
       - run: sudo apt-get install -y age
       # sobe tudo com um .env de mentira, espera o healthcheck, faz login e um POST com cookie (issue 102)
       - run: bash scripts/ci-compose-smoke.sh
+
+  # os casos de acesso e isolamento do plano de testes q a pasta e2e roda, num Chrome de verdade contra a pilha do compose
+  # o ubuntu-latest ja vem com o Google Chrome, entao nenhum navegador eh baixado
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - run: npm ci --ignore-scripts
+        working-directory: e2e
+      # aqui toda dependencia eh de desenvolvimento, entao o audit olha todas
+      - run: npm audit --audit-level=high
+        working-directory: e2e
+      - run: bash scripts/ci-e2e.sh
